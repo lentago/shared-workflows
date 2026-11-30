@@ -238,6 +238,12 @@ Do **not** merge the PR yourself with a non-`--auto` merge — let the
 required status checks gate it. Skip auto-merge only on drafts (the gh
 flag errors on draft PRs).
 
+**Dependabot is the exception.** The fleet's sweeper merges Dependabot
+patch and minor PRs on its own gate, hourly, with no review and no arming
+(`.github`
+[ADR-0016](https://github.com/lentago/.github/blob/main/docs/adr/0016-dependabot-patch-minor-routine.md)).
+Leave them to it. Majors remain the maintainer's call.
+
 ### Scope discipline
 
 Make only the changes the issue asks for. If you notice adjacent issues,
