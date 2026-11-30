@@ -115,8 +115,9 @@ repo secrets store, passed through transparently.
 > `~/repos/CLAUDE.md` (Pull-request workflow section) and the
 > `review_prompt` block in `claude-review.yml`.
 >
-> One exception: the rules under **Auto-merge arming** (review before
-> arming, arm the reviewed head, a runner-App PR's human approval) have no
+> One exception: the rules under **Auto-merge arming** (the Dependabot
+> exception, review before arming, arm the reviewed head, a runner-App
+> PR's human approval) have no
 > `review_prompt` counterpart. They govern how an operator arms the PR,
 > which a reviewer reading the PR can't observe. They are mirrored in
 > `~/repos/CLAUDE.md` only.
@@ -176,6 +177,13 @@ Co-Authored-By: Claude <model> <noreply@anthropic.com>
 ```
 
 ### Auto-merge arming (per-PR)
+
+**Dependabot PRs are not armed at all.** The fleet's sweeper merges
+Dependabot patch and minor PRs on its own gate, hourly, with no review and
+no arming
+([`.github` ADR-0016](https://github.com/lentago/.github/blob/main/docs/adr/0016-dependabot-patch-minor-routine.md)).
+Leave them to it. Majors remain the maintainer's call. The rest of this
+section is for every other PR.
 
 Auto-merge arming is per-PR, not a repo-wide default. `--auto` merges the
 moment the required checks are green, so arming *is* the merge decision.
