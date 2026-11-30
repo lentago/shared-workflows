@@ -121,6 +121,9 @@ repo secrets store, passed through transparently.
 > `review_prompt` counterpart. They govern how an operator arms the PR,
 > which a reviewer reading the PR can't observe. They are mirrored in
 > `~/repos/CLAUDE.md` only.
+>
+> The same goes for **Issue types**: it governs how an issue is filed, which
+> the reviewer never sees. It is mirrored in `~/repos/CLAUDE.md` only.
 
 ### Open a PR — that's the deliverable
 
@@ -250,6 +253,31 @@ flag errors on draft PRs).
 
 Make only the changes the issue asks for. If you notice adjacent issues,
 open a separate ticket — don't sweep them into the current PR.
+
+### Issue types
+
+**Every issue gets an issue type when it is filed.** The org has four, one
+per issue ([`.github`#390](https://github.com/lentago/.github/issues/390)):
+
+| Type | An issue is this when |
+|---|---|
+| **Bug** | something behaves differently from what was intended or documented |
+| **Feature** | it adds a capability or a behavior that does not exist yet; spikes and new alerts included |
+| **Risk** | it reduces an exposure: security, privacy, access scope, compliance, data loss |
+| **Debt** | the thing works and upkeep is owed: stale docs, cleanup, renames, missing tests, upgrades, live state not yet in code |
+
+- When two fit, the order above decides, except that an exposure is a Risk
+  even when the fix is a small cleanup.
+- An epic takes the kind of the outcome it delivers.
+- Set it with `gh issue create --type <name>`, or on an existing issue with
+  `gh issue edit <n> --type <name>`.
+- The type says what kind of work an issue is; it does not replace a parent.
+  A program still gets its tracking issue. A stand-alone issue is fine
+  without one: a defect or a stale page does not need an epic.
+- An issue filed by a kit's or a template's automation arrives untyped,
+  because that workflow also runs in a client's own organization, where
+  these types may not exist. Whoever triages it sets the type. The fleet's
+  epics report counts untyped open issues, and that count should be zero.
 
 ### Co-authorship disclosure
 
