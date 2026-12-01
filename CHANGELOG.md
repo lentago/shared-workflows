@@ -79,6 +79,21 @@ effect for them is that identity no longer depends on how an API spells a
 login. A caller that named another agent by `agent_author` alone fails loudly
 until it sets that agent's IDs, rather than silently passing that agent's PRs.
 
+## v1.6.1
+
+Cut from the v1.6.0 tag on a `release/v1.6.1` branch (RELEASING.md, "A patch
+release from a release branch"), so it carries this change and nothing else
+from `main` (#120).
+
+### Changed
+
+- **`claude-review.yml`: the issue-link check exempts the weekly fleet-report
+  refresh PR (#120, lentago/.github#404).** In `lentago/.github`, a PR whose head
+  branch starts with `fleet-reports-refresh-` is scheduled upkeep with no
+  tracking issue, so the reviewer no longer flags its missing closing keyword.
+  Every other PR is checked as before. The reviewer now also reads the PR's head
+  branch for this. Callers change nothing but the pin.
+
 ## v1.6.0 (2026-11-02)
 
 ### Added
