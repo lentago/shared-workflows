@@ -137,6 +137,13 @@ The body includes `Closes #<number>` (or `Fixes #<number>` / `Resolves
 #<number>`) so merging closes the issue, plus a summary of what changed and
 why.
 
+**One exemption** (maintainer's decision, 2026-12-01,
+[`.github`#404](https://github.com/lentago/.github/issues/404)): the weekly
+fleet-report refresh PR in `lentago/.github`, which its `fleet-reports.yml`
+workflow opens on a head branch named `fleet-reports-refresh-<date>`, is
+scheduled upkeep with no tracking issue. It closes none, and its body says so.
+No other PR is exempt: work with no issue to close gets one filed first.
+
 ### Write the summary in a neutral, professional voice
 
 **Fleet-wide — every Lentago Labs repo.** The PR archive is read months later by

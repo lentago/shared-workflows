@@ -94,7 +94,12 @@ jobs:
             1. ISSUE LINK — the PR body must contain `Closes #<n>`, `Fixes
                #<n>`, or `Resolves #<n>` so merge closes the linked issue.
                Inspect: `gh pr view ${{ github.event.pull_request.number }}
-               --json body,title`. Flag if absent.
+               --json body,title,headRefName`. Flag if absent. One exemption:
+               in the `lentago/.github` repository (this run's repository is
+               `${{ github.repository }}`), a PR whose head branch starts with
+               `fleet-reports-refresh-` is the weekly report refresh, which has
+               no tracking issue by design; do not flag a missing keyword on
+               it. No other PR is exempt.
             2. TITLE ALIGNMENT — when an issue is linked, the PR title should
                match or clearly refine that issue's title (don't be pedantic
                about phrasing; flag only when the title is misleading about
