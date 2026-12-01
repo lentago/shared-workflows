@@ -79,10 +79,11 @@ effect for them is that identity no longer depends on how an API spells a
 login. A caller that named another agent by `agent_author` alone fails loudly
 until it sets that agent's IDs, rather than silently passing that agent's PRs.
 
-## v1.6.1 (2026-12-01)
+## v1.6.1
 
-Cut from v1.6.0 on the `release/v1.6.1` branch, so it carries this change and
-nothing else from `main` (#120).
+Cut from the v1.6.0 tag on a `release/v1.6.1` branch (RELEASING.md, "A patch
+release from a release branch"), so it carries this change and nothing else
+from `main` (#120).
 
 ### Changed
 

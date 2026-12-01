@@ -124,6 +124,33 @@ which records the decision to move from `@main` to immutable semver tags.
    see [ADR-0005](docs/adr/0005-immutable-semver-tags-replace-main-consumption.md)
    for why.
 
+## A patch release from a release branch
+
+Every release reaches the fleet within about a week: Dependabot opens a bump PR
+in each caller and the sweeper merges patch and minor bumps. When `main` carries
+unreleased changes that a patch must not ship, cut the patch from the previous
+tag instead of from `main`:
+
+1. **Land the change on `main` first**, through a normal PR, with a
+   `## vX.Y.Z` CHANGELOG entry that says it is cut from `vPREV`. The next
+   release from `main` then carries the change too.
+2. **Create the release branch from the previous tag:**
+   `git push origin vPREV:refs/heads/release/vX.Y.Z`.
+3. **Open a PR into `release/vX.Y.Z`** from a branch of it that applies only
+   the change's workflow and action files (not docs, which differ on `main`) and
+   bumps the internal `render-claude-summary` refs to `@vX.Y.Z`. Step 2 of "How
+   to cut a release" applies to the release branch here, not to `main`; `main`'s
+   refs move at its own next release. The PR is the record. Its review
+   self-skips when this repo's `claude-review` caller differs from the default
+   branch's copy; review it locally then.
+4. **Check before tagging.** Tags can be neither moved nor deleted (the
+   `release-tags` ruleset), so after the merge confirm that
+   `git diff vPREV origin/release/vX.Y.Z` shows only the change and the ref
+   bump, and that the `grep` in step 2 above shows `@vX.Y.Z` everywhere. Then
+   `gh release create vX.Y.Z --target release/vX.Y.Z`.
+5. **Validate** as for any release, the `claude-code-action` exception
+   included, then delete the release branch: the tag keeps its commit.
+
 ## How callers upgrade
 
 Each caller repo references a specific version in its workflow file:
